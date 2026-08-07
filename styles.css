@@ -1,0 +1,360 @@
+/* ==========================================================================
+   BetterBiz / Rukn Al Tawar Businessmen Services - Styles
+   Typography: Poppins (Headings/Buttons/Nav) & Open Sans (Body/Paragraphs)
+   Refined Font Weights: Lighter, elegant headings (Weight 500-600)
+   Color Theme: BetterBiz Green (#65b27a / #5fa872), Dark Charcoal (#2f3032 / #18191b)
+   ========================================================================== */
+
+:root {
+  --brand-green: #65b27a;
+  --brand-green-hover: #549f69;
+  --brand-green-dark: #3f7b50;
+  --header-bg: #18191b;
+  --dark-section-bg: #2f3032;
+  --footer-bg: #272829;
+  --light-box-bg: #f4f6f8;
+  --text-dark: #1f2937;
+  --text-muted: #6b7280;
+}
+
+/* Base Body Styles - Open Sans for body text & descriptions */
+body {
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text-dark);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+/* Headings - Reduced weight (600/500 instead of heavy 800/900) */
+h1, h2, h3, h4, h5, h6,
+.font-poppins,
+.heading-font {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Navigation Links & Buttons - Refined Medium Weight */
+nav, nav a,
+button, .btn,
+input[type="submit"] {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+}
+
+/* Paragraphs, descriptions, body content - Open Sans */
+p, span, li, input, textarea, label {
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* Header Scroll Transformation Styles */
+header, #main-navbar, #top-bar {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Scrolled White Navbar State */
+#main-navbar.scrolled-header {
+  background-color: #ffffff !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08) !important;
+}
+
+#main-navbar.scrolled-header nav a {
+  color: #1f2937 !important;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500 !important;
+}
+
+#main-navbar.scrolled-header nav a:hover {
+  color: var(--brand-green) !important;
+}
+
+#main-navbar.scrolled-header #menu-btn {
+  color: #1f2937 !important;
+}
+
+#main-navbar.scrolled-header .font-logo {
+  color: #111827 !important;
+}
+
+/* Scrolled White Top Bar State */
+#top-bar.scrolled-topbar {
+  background-color: #f8faf9 !important;
+  color: #374151 !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+#top-bar.scrolled-topbar a,
+#top-bar.scrolled-topbar span {
+  color: #4b5563 !important;
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400 !important;
+}
+
+#top-bar.scrolled-topbar a:hover {
+  color: var(--brand-green) !important;
+}
+
+/* Mobile Responsive Top Bar & App Bar Optimization */
+@media (max-width: 639px) {
+  #top-bar {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  #top-bar > div {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    white-space: nowrap !important;
+  }
+  #top-bar a, #top-bar span {
+    font-size: 11px !important;
+  }
+  #main-navbar {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  #main-navbar .font-logo {
+    font-size: 15px !important;
+  }
+}
+
+/* Compact Service Tab Active State */
+.service-tab-btn.active {
+  background-color: var(--brand-green) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(101, 178, 122, 0.25) !important;
+}
+
+.service-tab-btn.active i {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* ==================== ULTRA-MODERN HERO SLIDESHOW SYSTEM ==================== */
+.hero-kenburns {
+  animation: kenburnsSlow 14s ease-out infinite alternate;
+}
+
+@keyframes kenburnsSlow {
+  0% { transform: scale(1.0); }
+  100% { transform: scale(1.06); }
+}
+
+/* Staggered Left-to-Center Entrance Animations (GPU Hardware Accelerated) */
+.hero-anim-out {
+  opacity: 0 !important;
+  transform: translate3d(40px, 0, 0) !important;
+  transition: opacity 0.22s ease-in, transform 0.22s ease-in !important;
+  will-change: transform, opacity;
+}
+
+.hero-anim-in-badge,
+.hero-anim-in-title,
+.hero-anim-in-divider,
+.hero-anim-in-desc,
+.hero-anim-in-cta {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  animation-fill-mode: both;
+}
+
+.hero-anim-in-badge {
+  animation: heroSlideInLeft 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.04s;
+}
+
+.hero-anim-in-title {
+  animation: heroSlideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.10s;
+}
+
+.hero-anim-in-divider {
+  animation: heroSlideInLeft 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.16s;
+}
+
+.hero-anim-in-desc {
+  animation: heroSlideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.22s;
+}
+
+.hero-anim-in-cta {
+  animation: heroSlideInLeft 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.28s;
+}
+
+@keyframes heroSlideInLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-60px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Modern Dot Progress Bar */
+.hero-dot-active-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-dot-active-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  background-color: #ffffff;
+  border-radius: 9999px;
+  animation: slideProgress 6s linear forwards;
+}
+
+@keyframes slideProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* Green Dotted Accent Bar */
+.green-accent-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.green-accent-line::before,
+.green-accent-line::after {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background-color: var(--brand-green);
+}
+
+.green-accent-line .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--brand-green);
+  display: inline-block;
+}
+
+/* Circular Dashed Icon Badges for Process Steps */
+.step-icon-badge {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px dashed #93c5a1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f7fbf8;
+  transition: all 0.3s ease;
+}
+
+.step-icon-badge:hover {
+  border-color: var(--brand-green);
+  transform: scale(1.05);
+  background-color: #edf7ef;
+}
+
+/* Dark Input Styling for Contact Form */
+.dark-input {
+  background-color: #121314 !important;
+  border: 1px solid #404245 !important;
+  color: #ffffff !important;
+  border-radius: 2px;
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400 !important;
+}
+
+.dark-input:focus {
+  border-color: var(--brand-green) !important;
+  outline: none;
+  box-shadow: 0 0 0 1px var(--brand-green);
+}
+
+.dark-input::placeholder {
+  color: #9ca3af;
+}
+
+/* Floating Action Buttons */
+.floating-actions-left {
+  position: fixed;
+  bottom: 24px;
+  left: 20px;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.floating-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--brand-green);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.floating-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  background-color: var(--brand-green-hover);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.floating-btn-scroll {
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  z-index: 99;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--brand-green);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.floating-btn-scroll.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.floating-btn-scroll:hover {
+  transform: translateY(-3px);
+  background-color: var(--brand-green-hover);
+}
+
+/* Modal Popup Styling */
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
